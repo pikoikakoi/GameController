@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
+    [SerializeField] private GameObject childVFX;
     private bool isMove = false;
 
     //player input
@@ -28,9 +29,9 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        sprite = GetComponent<SpriteRenderer>();
-        // playerInput = GetComponent<PlayerInput>();
+        sprite = GetComponent<SpriteRenderer>();        // playerInput = GetComponent<PlayerInput>();
         sprite.enabled = false;
+        childVFX.SetActive(false);
 
         // playerInput.defaultActionMap = "Keyboard"; // Set default action map ke Keyboard
 
@@ -65,6 +66,7 @@ public class PlayerMovement : MonoBehaviour
             case GameState.Ingame:
                 isMove = true;
                 sprite.enabled = true;
+                childVFX.SetActive(true);
             break;
 
             case GameState.GameOver:
@@ -91,17 +93,17 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocity = moveInput * speed;
                 break;
 
-            case "Mouse":
-                Cursor.lockState = CursorLockMode.Confined;
-                Cursor.visible = false; 
+            // case "Mouse":
+            //     Cursor.lockState = CursorLockMode.Confined;
+            //     Cursor.visible = false; 
 
-                pointerInput = playerInput.actions["Pointer"].ReadValue<Vector2>();
-                Vector3 worldPos = mainCam.ScreenToWorldPoint(
-                    new Vector3(pointerInput.x, pointerInput.y, Mathf.Abs(mainCam.transform.position.z))
-                );
-                Vector2 newPos = Vector2.Lerp(transform.position, worldPos, followSpeed * Time.fixedDeltaTime);
-                rb.MovePosition(newPos);
-                break;
+            //     pointerInput = playerInput.actions["Pointer"].ReadValue<Vector2>();
+            //     Vector3 worldPos = mainCam.ScreenToWorldPoint(
+            //         new Vector3(pointerInput.x, pointerInput.y, Mathf.Abs(mainCam.transform.position.z))
+            //     );
+            //     Vector2 newPos = Vector2.Lerp(transform.position, worldPos, followSpeed * Time.fixedDeltaTime);
+            //     rb.MovePosition(newPos);
+            //     break;
 
             case "Gamepad":
                 moveInput = playerInput.actions["Move"].ReadValue<Vector2>();

@@ -11,7 +11,7 @@ public class Obstacle : MonoBehaviour
         {
             CollectObstacle?.Invoke(true);
             GameManager.Instance.ChangeState(GameState.GameOver);
-            Destroy(gameObject);
+            PoolManager.Instance.Release(gameObject);
         }
     }
 }

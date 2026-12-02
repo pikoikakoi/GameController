@@ -1,11 +1,14 @@
 using UnityEngine;
+using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private float maxHealth;
     [SerializeField] private float currentHealth;
     [SerializeField] private float decreaseTime;
+    [SerializeField] private GameObject HealVFX;
     private bool isPlaying;
+    Coroutine healRoutine;
 
     void OnEnable()
     {
@@ -22,13 +25,24 @@ public class PlayerHealth : MonoBehaviour
     private void Start()
     {
         currentHealth = maxHealth;
+        HealVFX.SetActive(false);
     }
 
     private void StateHandler(GameState newState)
     {
-        if (newState == GameState.Ingame)
+        switch (newState)
         {
-            isPlaying = true;
+            case GameState.MainMenu:
+                isPlaying = false;
+            break;
+
+            case GameState.Ingame:
+                isPlaying = true;
+            break;
+
+            case GameState.GameOver:
+                isPlaying = false;
+            break;
         }
     }
 
@@ -45,6 +59,13 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth += value;
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        PlayHealVFX();
+    }
+
+    public void PlayHealVFX()
+    {
+        if (healRoutine != null) StopCoroutine(healRoutine);
+        healRoutine = StartCoroutine(HealingAction());
     }
 
     private void CheckHealth()
@@ -63,5 +84,14 @@ public class PlayerHealth : MonoBehaviour
     public float GetMaxHealth()
     {
         return maxHealth;
+    }
+
+    IEnumerator HealingAction()
+    {
+        HealVFX.SetActive(false); // reset agar efek mulai dari awal
+        HealVFX.SetActive(true);
+        yield return new WaitForSeconds(1.5f);
+        HealVFX.SetActive(false);
+        healRoutine = null;
     }
 }

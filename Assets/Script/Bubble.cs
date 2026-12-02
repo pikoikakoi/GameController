@@ -10,7 +10,7 @@ public class Bubble : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             CollectBubble?.Invoke(value);
-            Destroy(gameObject);
+            PoolManager.Instance.Release(gameObject);
         }
     }
 }

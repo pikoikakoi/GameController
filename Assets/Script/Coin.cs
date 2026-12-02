@@ -10,7 +10,7 @@ public class Coin : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             CollectCoin?.Invoke(value);
-            Destroy(gameObject);
+            PoolManager.Instance.Release(gameObject);
         }
     }
 }
