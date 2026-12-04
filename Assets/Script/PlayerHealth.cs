@@ -7,6 +7,8 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float currentHealth;
     [SerializeField] private float decreaseTime;
     [SerializeField] private GameObject HealVFX;
+    [SerializeField] private Animator animator;
+
     private bool isPlaying;
     Coroutine healRoutine;
 
@@ -90,7 +92,9 @@ public class PlayerHealth : MonoBehaviour
     {
         HealVFX.SetActive(false); // reset agar efek mulai dari awal
         HealVFX.SetActive(true);
-        yield return new WaitForSeconds(1.5f);
+        animator.SetBool("isHealing", true);
+        yield return new WaitForSeconds(1f);
+        animator.SetBool("isHealing", false);
         HealVFX.SetActive(false);
         healRoutine = null;
     }
