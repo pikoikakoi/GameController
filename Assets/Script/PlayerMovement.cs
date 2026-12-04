@@ -15,7 +15,10 @@ public class PlayerMovement : MonoBehaviour
     private bool isMove = false;
 
     //player input
-    [SerializeField] private PlayerInput playerInput;
+    // [SerializeField] private PlayerInput playerInput;
+
+    public InputActionAsset inputActions;
+    private InputAction moveAction;
 
     //input keyboard
     private Vector2 moveInput;
@@ -34,25 +37,40 @@ public class PlayerMovement : MonoBehaviour
         childVFX.SetActive(false);
 
         // playerInput.defaultActionMap = "Keyboard"; // Set default action map ke Keyboard
+        if(inputActions != null)
+        {
+            moveAction = inputActions.FindActionMap("Player").FindAction("Move");
+        }
+        else
+        {
+            moveAction = InputSystem.actions.FindAction("Move");
+        }
 
         mainCam = Camera.main;
+    }
+
+    private void Update() {
+        moveInput = moveAction.ReadValue<Vector2>();
     }
 
     private void OnEnable()
     {
         GameManager.OnStateChanged += StateHandler;
+        moveAction.Enable();
         // playerInput.onControlsChanged += OnControlsChanged;
     }
 
     void OnDisable()
     {
         GameManager.OnStateChanged -= StateHandler;
+        moveAction.Disable();
         // playerInput.onControlsChanged -= OnControlsChanged;
     }
 
     private void FixedUpdate()
     {
-        Move();
+        Moving();
+        // Move();
     }
 
     private void StateHandler(GameState newState)
@@ -75,23 +93,28 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void OnControlsChanged(PlayerInput input)
+    // private void OnControlsChanged(PlayerInput input)
+    // {
+    //     Debug.Log("Control scheme switched to: " + playerInput.currentControlScheme);
+    // }
+
+    private void Moving()
     {
-        Debug.Log("Control scheme switched to: " + playerInput.currentControlScheme);
+        rb.linearVelocity = moveInput * speed;
     }
 
-    private void Move()
-    {
-        if(!isMove) return;
-        switch (playerInput.currentControlScheme)
-        {
-            case "Keyboard":
-                Cursor.lockState = CursorLockMode.None; 
-                Cursor.visible = true; 
+    // private void Move()
+    // {
+    //     if(!isMove) return;
+    //     switch (playerInput.currentControlScheme)
+    //     {
+    //         case "Keyboard":
+    //             Cursor.lockState = CursorLockMode.None; 
+    //             Cursor.visible = true; 
                 
-                moveInput = playerInput.actions["Move"].ReadValue<Vector2>();
-                rb.linearVelocity = moveInput * speed;
-                break;
+    //             moveInput = playerInput.actions["Move"].ReadValue<Vector2>();
+    //             rb.linearVelocity = moveInput * speed;
+    //             break;
 
             // case "Mouse":
             //     Cursor.lockState = CursorLockMode.Confined;
@@ -105,10 +128,10 @@ public class PlayerMovement : MonoBehaviour
             //     rb.MovePosition(newPos);
             //     break;
 
-            case "Gamepad":
-                moveInput = playerInput.actions["Move"].ReadValue<Vector2>();
-                rb.linearVelocity = moveInput * speed;
-                break;
-        }
-    }
+    //         case "Gamepad":
+    //             moveInput = playerInput.actions["Move"].ReadValue<Vector2>();
+    //             rb.linearVelocity = moveInput * speed;
+    //             break;
+    //     }
+    // }
 }
