@@ -3,6 +3,7 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public static PlayerHealth Instance { get; private set; }
     [SerializeField] private float maxHealth;
     [SerializeField] private float currentHealth;
     [SerializeField] private float decreaseTime;
@@ -11,6 +12,13 @@ public class PlayerHealth : MonoBehaviour
 
     private bool isPlaying;
     Coroutine healRoutine;
+    Coroutine hitRoutine;
+
+    [SerializeField] private OxygenBarJuice oxygenBar;
+
+    private void Awake() {
+        Instance = this;
+    }
 
     void OnEnable()
     {
@@ -68,6 +76,13 @@ public class PlayerHealth : MonoBehaviour
     {
         if (healRoutine != null) StopCoroutine(healRoutine);
         healRoutine = StartCoroutine(HealingAction());
+        oxygenBar.Play();
+    }
+
+    private void HitVFX()
+    {
+        if (hitRoutine != null) StopCoroutine(hitRoutine);
+        hitRoutine = StartCoroutine(HitAction());
     }
 
     private void CheckHealth()
@@ -88,14 +103,29 @@ public class PlayerHealth : MonoBehaviour
         return maxHealth;
     }
 
+    public void onHit(float damage)
+    {
+        currentHealth -= damage;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        HitVFX();
+    }
+
     IEnumerator HealingAction()
     {
         HealVFX.SetActive(false); // reset agar efek mulai dari awal
         HealVFX.SetActive(true);
-        animator.SetBool("isHealing", true);
+        // animator.SetBool("isHealing", true);
         yield return new WaitForSeconds(1f);
-        animator.SetBool("isHealing", false);
+        // animator.SetBool("isHealing", false);
         HealVFX.SetActive(false);
         healRoutine = null;
+    }
+
+    IEnumerator HitAction()
+    {
+        animator.SetBool("isHit", true);
+        yield return new WaitForSeconds(0.5f);
+        animator.SetBool("isHit", false);
+        hitRoutine = null;
     }
 }

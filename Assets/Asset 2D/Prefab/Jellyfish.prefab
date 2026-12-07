@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93b897a884e48174e96c1ad935f803c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dealDamage: 2
 --- !u!50 &3167450962550719005
 Rigidbody2D:
   serializedVersion: 5
