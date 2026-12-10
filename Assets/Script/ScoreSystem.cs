@@ -76,6 +76,8 @@ public class ScoreSystem : MonoBehaviour
         {
             highScore = Timer.Instance.GetTime();
             SaveHighscore();
+            if (LeaderboardManager.Instance != null)
+                LeaderboardManager.Instance.SubmitScore(highScore);
         }
         UpdateUI();
     }
@@ -87,5 +89,15 @@ public class ScoreSystem : MonoBehaviour
         {
             formatter.Serialize(file, highScore);   //menyimpan data highscore ke file dengan format binary
         }
+    }
+
+    public void ResetHighscore()
+    {
+        if (File.Exists(highScoreFilePath))
+        {
+            File.Delete(highScoreFilePath); //hapus file highscore
+        }
+        highScore = 0;
+        UpdateUI();
     }
 }
