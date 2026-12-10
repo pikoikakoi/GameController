@@ -1,0 +1,20 @@
+Game UI Icons - Flat Colour Pack — Asset License
+Copyright (c) 2026 Melgi. All rights reserved.
+
+YOU MAY:
+  - Use these assets in an unlimited number of free and commercial projects
+    (games, apps, videos), on any platform.
+  - Modify, recolour, scale, and combine the assets to fit your project.
+  - Use them in projects you sell or monetise (including ad-supported games).
+
+YOU MAY NOT:
+  - Resell, redistribute, sublicense, or give away the assets themselves
+    (original or modified), on their own or bundled into another asset pack.
+  - Use the assets in a product whose primary value is the assets themselves.
+  - Use the assets to train machine-learning / generative-AI models.
+
+Attribution is appreciated but not required.
+THE ASSETS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+Note: if you sell this pack through a marketplace that imposes its own end-user
+license (e.g. an Asset Store EULA), that marketplace license also applies.

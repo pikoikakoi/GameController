@@ -5,6 +5,10 @@ public class VolumeSetting : MonoBehaviour
 {
     [SerializeField] private Toggle soundsToggle;
     [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Image soundIcon;
+
+    [SerializeField] private Sprite soundOn;
+    [SerializeField] private Sprite soundOff;
 
     [Header("All Audio")]
     [SerializeField] private AudioSource[] audioSources;
@@ -27,6 +31,14 @@ public class VolumeSetting : MonoBehaviour
         foreach (AudioSource item in audioSources)
         {
             item.mute = change;     //volume on off mute
+            if (change)
+            {
+                soundIcon.sprite = soundOff;
+            }
+            else
+            {
+                soundIcon.sprite = soundOn;
+            }
         }
     }
 
